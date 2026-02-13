@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚓ Protocolo ANCLA Kaizeneka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --info: #3498db;
+            --dark: #1a1a1a;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-300: #cbd5e1;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ff6b35, #ff5252, #ff1744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #cbd5e1;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .mantra-card {
+            background: rgba(51, 65, 85, 0.5);
+            border: 2px solid #475569;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .mantra-label {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .mantra-text {
+            font-size: 1.3rem;
+            color: #fed7aa;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .mantra-desc {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .objective {
+            background: linear-gradient(to right, #ff6b35, #ff4757);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ZONA DE ACTIVACIÓN */
+        .trigger-zone {
+            background: rgba(220, 53, 69, 0.15);
+            border: 2px solid #e74c3c;
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        .trigger-zone h2 {
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trigger-list {
+            background: rgba(180, 35, 51, 0.2);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .trigger-item {
+            color: #fecaca;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .trigger-item::before {
+            content: "•";
+            color: #ff6b6b;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .trigger-rule {
+            background: rgba(220, 53, 69, 0.2);
+            border-left: 4px solid #ff6b6b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .trigger-rule strong {
+            color: #ff6b6b;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* FLUJO PRINCIPAL */
+        .flow-header {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #e2e8f0;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-card {
+            border-radius: 1rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .step-header {
+            padding: 1.5rem;
+            color: white;
+            font-weight: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .step-a { background: linear-gradient(135deg, #e74c3c 0%, #e67e22 100%); }
+        .step-n { background: linear-gradient(135deg, #3498db 0%, #06c6f0 100%); }
+        .step-c { background: linear-gradient(135deg, #9b59b6 0%, #e91e63 100%); }
+        .step-l { background: linear-gradient(135deg, #2ecc71 0%, #00c9a7 100%); }
+
+        .step-title-block {
+            flex: 1;
+        }
+
+        .step-letter {
+            font-size: 3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .step-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+
+        .step-time {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .step-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .step-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        .step-content {
+            background: #1e293b;
+            border-top: 2px solid #334155;
+            padding: 2rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-box {
+            background: rgba(51, 65, 85, 0.5);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            border: 1px solid #475569;
+        }
+
+        .item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-marker {
+            font-weight: bold;
+            color: #fbbf24;
+            flex-shrink: 0;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.2) 0%, rgba(233, 30, 99, 0.2) 100%);
+            border: 1px solid #8b5cf6;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #c084fc;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.5rem;
+        }
+
+        .components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .component-item {
+            background: rgba(51, 65, 85, 0.7);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            border-left: 3px solid #d946ef;
+        }
+
+        .component-label {
+            color: #d946ef;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .component-desc {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .rule-box {
+            background: rgba(250, 204, 21, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            color: #fef3c7;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .complete-btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .complete-btn.pending {
+            background: #334155;
+            color: #cbd5e1;
+        }
+
+        .complete-btn.pending:hover {
+            background: #475569;
+        }
+
+        .complete-btn.completed {
+            background: #2ecc71;
+            color: white;
+        }
+
+        /* LÍNEA SEPARADORA */
+        .divider {
+            height: 2rem;
+            display: flex;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+
+        .divider::before {
+            content: "";
+            width: 2px;
+            background: linear-gradient(to bottom, #334155, transparent);
+        }
+
+        /* FINAL */
+        .final-section {
+            background: linear-gradient(135deg, #2ecc71 0%, #00c9a7 100%);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .final-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .final-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .logo-title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .step-meta {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+            }
+
+            .step-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1 class="logo-title">⚓ PROTOCOLO ANCLA</h1>
+            <h2 class="subtitle">KAIZENEKA</h2>
+            
+            <div class="mantra-card">
+                <div class="mantra-label">🧠 MANTRA / INTERRUPTOR DE IDENTIDAD</div>
+                <div class="mantra-text">"NO PIENSO. EJECUTO ANCLA."</div>
+                <div class="mantra-desc">Si no hay salida, no hay claridad.</div>
+            </div>
+
+            <div class="objective">
+                <span>🎯</span>
+                <span>Pasar de niebla → claridad → ejecución en 30 min (sin sobreanálisis)</span>
+            </div>
+        </div>
+
+        <!-- ZONA DE ACTIVACIÓN -->
+        <div class="trigger-zone">
+            <h2>🔴 SEÑAL DE ALARMA (Activación)</h2>
+            
+            <div class="trigger-list">
+                <div class="trigger-item">"No sé por dónde tirar / difuso"</div>
+                <div class="trigger-item">"Me tienta dinero rápido (objeto brillante)"</div>
+                <div class="trigger-item">"Nicho pequeño, soy invisible"</div>
+                <div class="trigger-item">"Consumo mucho, produzco nada"</div>
+                <div class="trigger-item">"Parálisis por análisis / perfeccionismo"</div>
+            </div>
+
+            <div class="trigger-rule">
+                <strong>⚠️ REGLA DE CONTENCIÓN</strong>
+                Si aparece 1 gatillo, ANCLA se activa. NO SE NEGOCIA. SE EJECUTA.
+            </div>
+        </div>
+
+        <!-- FLUJO PRINCIPAL -->
+        <h2 class="flow-header">🔵 EL PROCESO ANCLA (30 MINUTOS TOTALES)</h2>
+
+        <div class="steps-container" id="stepsContainer"></div>
+
+        <!-- FINAL -->
+        <div class="final-section">
+            <div class="final-icon">✅</div>
+            <div class="final-title">EJECUCIÓN COMPLETA</div>
+            <div class="final-text">
+                <span id="progressText">Progreso: 0/4 pasos completados</span>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>⚓ PROTOCOLO ANCLA KAIZENEKA v1.0</p>
+            <p>Diseñado para transformar niebla en acción sin sobreanálisis</p>
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            {
+                id: 'A',
+                letter: 'A',
+                title: 'APAGA LA FARFOLLA',
+                subtitle: 'Anestesia & Claridad',
+                time: '10 min',
+                class: 'step-a',
+                icon: '✂️',
+                sections: [
+                    {
+                        title: '✓ CORTE DE INPUTS',
+                        type: 'list',
+                        items: [
+                            'Cerrar feeds, YouTube, notificaciones',
+                            'Limpiar escritorio físico y digital'
+                        ]
+                    },
+                    {
+                        title: '❓ 3 LÍNEAS OBLIGATORIAS (Papel)',
+                        type: 'list',
+                        items: [
+                            '¿Qué me da ansiedad ahora?',
+                            '¿Qué decisión evito?',
+                            '¿Qué acción mínima me devuelve control HOY?'
+                        ]
+                    },
+                    {
+                        title: '💡 REGLA CONCEPTUAL',
+                        type: 'rule',
+                        content: '"La farfolla es anestesia, no información. Hoy no busco motivación: busco control."'
+                    }
+                ]
+            },
+            {
+                id: 'N',
+                letter: 'N',
+                title: 'NOMBRA EL JUEGO',
+                subtitle: 'Redefinir Valor',
+                time: '5 min',
+                class: 'step-n',
+                icon: '🔄',
+                sections: [
+                    {
+                        title: '🔄 PREGUNTAS CLAVE',
+                        type: 'list',
+                        items: [
+                            '¿Qué RIESGO disuelvo? (no qué "hago")',
+                            '¿Quién pierde dinero/estatus/sueño si eso explota?'
+                        ]
+                    },
+                    {
+                        title: '💡 EJEMPLOS DE TRADUCCIÓN',
+                        type: 'list',
+                        items: [
+                            'Hago certificaciones → Evito comprar humo',
+                            'Soy coach → Evito estancamiento',
+                            'Hago diseño → Evito percepción barata'
+                        ]
+                    },
+                    {
+                        title: '💡 REGLA PRÁCTICA',
+                        type: 'rule',
+                        content: '"No confundir actividad con valor. El mensaje se construye desde el RIESGO, no la tarea."'
+                    }
+                ]
+            },
+            {
+                id: 'C',
+                letter: 'C',
+                title: 'CLAVA LA PROMESA',
+                subtitle: 'Formato Único',
+                time: '7 min',
+                class: 'step-c',
+                icon: '🏗️',
+                sections: [
+                    {
+                        title: '🏗️ LA FÓRMULA',
+                        type: 'formula',
+                        formula: '"Ayudo a [X] a conseguir [Y] sin [Z] en [T] usando [M]"',
+                        components: [
+                            { label: '[X]', desc: 'Cliente con poder' },
+                            { label: '[Y]', desc: 'Resultado medible' },
+                            { label: '[Z]', desc: 'Objeción principal' },
+                            { label: '[T]', desc: 'Marco temporal' },
+                            { label: '[M]', desc: 'Mecanismo propio' }
+                        ]
+                    },
+                    {
+                        title: '⚡ REGLA ANTI-NIEBLA',
+                        type: 'rule',
+                        content: '"Si no puedes escribirla en 60 seg, VUELVES a N y A."'
+                    }
+                ]
+            },
+            {
+                id: 'L',
+                letter: 'L',
+                title: 'LANZA ACCIÓN',
+                subtitle: 'Contacto Real',
+                time: '8 min',
+                class: 'step-l',
+                icon: '🚀',
+                sections: [
+                    {
+                        title: '🚀 ACCIÓN MÍNIMA (Elige 1)',
+                        type: 'list',
+                        items: [
+                            '1 DM: "Validando X, ¿te robo 10 min?"',
+                            '1 Post: Dolor → mini-solución → CTA',
+                            '1 Oferta: "Diagnóstico Express + plan"'
+                        ]
+                    },
+                    {
+                        title: '⭐ REGLA DE ORO',
+                        type: 'rule',
+                        content: '"Hoy solo cuenta si hay SALIDA AL MUNDO."'
+                    }
+                ]
+            }
+        ];
+
+        function renderSteps() {
+            const container = document.getElementById('stepsContainer');
+            
+            steps.forEach((step, index) => {
+                const stepCard = document.createElement('div');
+                stepCard.className = `step-card`;
+                stepCard.innerHTML = `
+                    <div class="step-header ${step.class}" onclick="toggleStep('${step.id}')">
+                        <div class="step-title-block">
+                            <div class="step-letter">${step.icon}</div>
+                            <div class="step-name">${step.letter} — ${step.title}</div>
+                            <div class="step-subtitle">${step.subtitle}</div>
+                        </div>
+                        <div class="step-meta">
+                            <div class="step-time">⏱️ ${step.time}</div>
+                            <div class="step-toggle" id="toggle-${step.id}">▼</div>
+                        </div>
+                    </div>
+                    <div class="step-content" id="content-${step.id}">
+                        ${renderSections(step.sections)}
+                        <button class="complete-btn pending" id="btn-${step.id}" onclick="toggleComplete('${step.id}')">
+                            📋 Marcar como completado
+                        </button>
+                    </div>
+                `;
+                container.appendChild(stepCard);
+            });
+        }
+
+        function renderSections(sections) {
+            return sections.map(section => {
+                if (section.type === 'list') {
+                    return `
+                        <div class="content-section">
+                            <div class="section-title">${section.title}</div>
+                            <div class="section-box">
+                                ${section.items.map(item => `
+                                    <div class="item">
+                                        <span class="item-marker">→</span>
+                                        <span>${item}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (section.type === 'rule') {
+                    return `
+                        <div class="content-section">
+                            <div class="rule-box">${section.content}</div>
+                        </div>
+                    `;
+                } else if (section.type === 'formula') {
+                    return `
+                        <div class="content-section">
+                            <div class="section-title">${section.title}</div>
+                            <div class="formula-box">
+                                <div class="formula">${section.formula}</div>
+                                <div class="components">
+                                    ${section.components.map(comp => `
+                                        <div class="component-item">
+                                            <div class="component-label">${comp.label}</div>
+                                            <div class="component-desc">${comp.desc}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        let completedSteps = new Set();
+
+        function toggleStep(stepId) {
+            const content = document.getElementById(`content-${stepId}`);
+            const toggle = document.getElementById(`toggle-${stepId}`);
+            
+            content.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        function toggleComplete(stepId) {
+            if (completedSteps.has(stepId)) {
+                completedSteps.delete(stepId);
+            } else {
+                completedSteps.add(stepId);
+            }
+            
+            const btn = document.getElementById(`btn-${stepId}`);
+            if (completedSteps.has(stepId)) {
+                btn.textContent = '✅ PASO COMPLETADO';
+                btn.classList.remove('pending');
+                btn.classList.add('completed');
+            } else {
+                btn.textContent = '📋 Marcar como completado';
+                btn.classList.add('pending');
+                btn.classList.remove('completed');
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = document.getElementById('progressText');
+            const total = steps.length;
+            const completed = completedSteps.size;
+            
+            if (completed === total) {
+                progress.textContent = '🎯 ¡PROTOCOLO EJECUTADO! Salida al mundo lograda.';
+            } else {
+                progress.textContent = `Progreso: ${completed}/${total} pasos completados`;
+            }
+        }
+
+        // Inicializar
+        renderSteps();
+    </script>
+</body>
+</html>
